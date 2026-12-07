@@ -10,6 +10,8 @@ env/
 # Ignore swap and temp files
 *.un~
 *.swp
-*tmp
+*.tmp
 # Ignore these directories
 project_details_and_background/
+# Claude Code stuff
+INSTRUCTIONS.md
