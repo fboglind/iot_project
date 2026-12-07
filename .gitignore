@@ -1,0 +1,15 @@
+# This is just an example..
+# Ignore cache and system files
+__pycache__/
+__MACOSX/
+*.pyc
+*.pyo
+# Ignore virtual environments
+venv/
+env/
+# Ignore swap and temp files
+*.un~
+*.swp
+*tmp
+# Ignore these directories
+project_details_and_background/
