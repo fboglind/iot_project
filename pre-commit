@@ -1,0 +1,8 @@
+#!/bin/sh
+# Local hook (not shared). Blocks commits made from inside Claude Code,
+# which sets CLAUDECODE=1 in the shells it starts. Fredrik's own commits pass.
+if [ -n "$CLAUDECODE" ]; then
+    echo "Commits from Claude Code are blocked in this repository. Fredrik commits himself." >&2
+    exit 1
+fi
+exit 0

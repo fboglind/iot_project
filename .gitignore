@@ -1,17 +1,40 @@
-# This is just an example..
-# Ignore cache and system files
+# Python cache and system files
 __pycache__/
 __MACOSX/
 *.pyc
 *.pyo
-# Ignore virtual environments
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Virtual environments
 venv/
+.venv/
 env/
-# Ignore swap and temp files
+
+# Swap and temp files
 *.un~
 *.swp
 *.tmp
-# Ignore these directories
+
+# Secrets and local data
+.env
+*.db
+*.sqlite
+*.sqlite3
+
+# PlatformIO / editors
+.pio/
+.vscode/
+
+# Camera debug frames (must never be committed)
+debug_frames/
+
+# Background material (local only)
 project_details_and_background/
-# Claude Code stuff
+
+# Claude Code (local only)
 INSTRUCTIONS.md
+CLAUDE.md
+CLAUDE.local.md
+.claude/settings.local.json
