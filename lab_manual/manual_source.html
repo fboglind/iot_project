@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="IoT Services, Group 1-1" />
+  <title>Project Lab Manual: Smart Inventory for a Shared Workshop</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* Additions for this manual */
+    body { max-width: 46em; }
+    pre code { white-space: pre; }
+    figure { margin: 1.5em 0; text-align: center; }
+    figcaption { font-size: 0.9em; color: #606060; }
+    pre { background: #f4f4f4; padding: 0.7em 0.9em; border-left: 3px solid #c8c8c8; }
+    p.file { margin: 1.2em 0 -0.6em 0; font-size: 0.85em; color: #606060; }
+    .note { border-left: 3px solid #1a1a1a; padding: 0.2em 0 0.2em 1em; margin: 1em 0; }
+    td, th { vertical-align: top; }
+    @media print {
+      body { max-width: none; padding: 0; font-size: 11pt; }
+      pre code { white-space: pre-wrap; font-size: 75%; }
+      pre { overflow: visible; }
+      figure, table, tr { page-break-inside: avoid; }
+      h1 { page-break-before: always; }
+      header + h1 { page-break-before: avoid; }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title"><strong>Project Lab Manual: Smart Inventory for a
+Shared Workshop</strong></h1>
+<p class="author"><strong>IoT Services, Group 1-1</strong><br />
+Stockholm University</p>
+</header>
+
+<h1 id="introduction">Introduction</h1>
+<p>This manual describes how to build the group project <em>Smart
+Inventory Management for Tool Libraries &amp; Shared Workshops</em> step
+by step, in the same way as the course labs. The earlier labs connected
+one sensor to a Raspberry Pi and sent its readings over MQTT to an app.
+This project uses the same ideas, but with several nodes: a camera
+watches a shelf, BLE tags on the tools are detected at the door, and a
+fog node compares what the sensors see with what members have
+registered as borrowed.</p>
+
+<h2 id="overview">Overview</h2>
+<p>Members borrow and return tools by scanning a QR code with their
+phone. A camera above the shelf sees which slots are empty, and an ESP32
+by the door sees tagged tools leaving. A service on the fog node
+compares these observations with the registered loans and raises an
+alert when they do not match. A web dashboard shows the slots, the loans
+and the alerts.</p>
+<figure>
+<svg viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13" role="img" aria-label="System architecture">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <g stroke="#1a1a1a" stroke-width="1.5" fill="#fff">
+    <rect x="20" y="30" width="200" height="72" rx="6"/>
+    <rect x="20" y="160" width="200" height="60" rx="6"/>
+    <rect x="20" y="268" width="200" height="60" rx="6"/>
+    <rect x="20" y="355" width="200" height="55" rx="6"/>
+    <rect x="320" y="15" width="385" height="400" rx="10" fill="#f4f4f4" stroke-dasharray="6 4"/>
+    <rect x="350" y="50" width="160" height="55" rx="6"/>
+    <rect x="350" y="180" width="160" height="55" rx="6"/>
+    <rect x="555" y="180" width="130" height="55" rx="6"/>
+    <rect x="350" y="330" width="160" height="60" rx="6"/>
+  </g>
+  <g fill="#1a1a1a" text-anchor="middle">
+    <text x="120" y="55" font-weight="bold">Shelf edge node</text>
+    <text x="120" y="74">Raspberry Pi 5 + camera</text>
+    <text x="120" y="92">3 slots with ArUco markers</text>
+    <text x="120" y="185" font-weight="bold">Item tags</text>
+    <text x="120" y="205">2× ESP32, 1× Nano 33 BLE</text>
+    <text x="120" y="293" font-weight="bold">Exit scanner</text>
+    <text x="120" y="313">ESP32 by the door</text>
+    <text x="120" y="378" font-weight="bold">Phone</text>
+    <text x="120" y="397">scans QR codes</text>
+    <text x="512" y="36" font-weight="bold">Fog node (Raspberry Pi 5)</text>
+    <text x="430" y="75" font-weight="bold">Mosquitto</text>
+    <text x="430" y="93">MQTT broker</text>
+    <text x="430" y="205" font-weight="bold">Inventory service</text>
+    <text x="430" y="223">Python, alert rules</text>
+    <text x="620" y="205" font-weight="bold">SQLite</text>
+    <text x="620" y="223">loans, events, alerts</text>
+    <text x="430" y="355" font-weight="bold">Flask web server</text>
+    <text x="430" y="374">QR pages, dashboard</text>
+  </g>
+  <g stroke="#1a1a1a" stroke-width="1.5" fill="none" marker-end="url(#arr)">
+    <line x1="220" y1="66" x2="348" y2="72"/>
+    <line x1="120" y1="220" x2="120" y2="266" stroke-dasharray="5 4"/>
+    <line x1="220" y1="292" x2="350" y2="100"/>
+    <line x1="415" y1="105" x2="415" y2="178"/>
+    <line x1="460" y1="180" x2="460" y2="107"/>
+    <line x1="510" y1="207" x2="553" y2="207" marker-start="url(#arr)"/>
+    <line x1="510" y1="350" x2="610" y2="237" marker-start="url(#arr)"/>
+    <line x1="220" y1="382" x2="348" y2="362" marker-start="url(#arr)"/>
+  </g>
+  <g fill="#606060" font-size="12">
+    <text x="228" y="56">MQTT, Wi-Fi</text>
+    <text x="128" y="248">BLE advertising</text>
+    <text x="238" y="230">MQTT</text>
+    <text x="408" y="145" text-anchor="end">slots, exit</text>
+    <text x="466" y="145">alerts</text>
+    <text x="232" y="365">HTTP</text>
+  </g>
+</svg>
+<figcaption>Figure 1: Architecture of the smart inventory system</figcaption>
+</figure>
+
+<h2 id="lab-purpose">Purpose</h2>
+<p>After working through this manual, you will:</p>
+<ul>
+<li><p>be able to run your own MQTT broker (Mosquitto) on a Raspberry Pi
+acting as a fog node</p></li>
+<li><p>be able to detect objects with a camera and ArUco markers using
+OpenCV</p></li>
+<li><p>know how to make microcontrollers advertise over BLE and how to
+detect them by signal strength (RSSI)</p></li>
+<li><p>know how to combine sensor events with application data (loans)
+to detect mismatches</p></li>
+<li><p>be able to measure detection rate, false alarms and delay for an
+IoT system</p></li>
+</ul>
+
+<h2 id="before-lab">Before you start</h2>
+<p>You should have:</p>
+<ul>
+<li><p>read through this entire manual</p></li>
+<li><p>completed Lab 4 (Raspberry Pi, SSH, virtual environments and
+MQTT with Paho)</p></li>
+<li><p>read about MQTT topics, QoS and retained messages; see
+references [1], [2]</p></li>
+<li><p>installed VS Code with the PlatformIO extension and the Arduino
+IDE on your laptop</p></li>
+</ul>
+
+<h1 id="background">Background</h1>
+<h2 id="the-problem">The problem</h2>
+<p>Tool libraries and shared workshops often keep track of tools with
+paper lists, spreadsheets or QR systems. These only know what members
+actually register. A forgotten check-out, a tool put back in the wrong
+slot, or a return registered without the tool, all make the registry
+and the shelf drift apart. This is usually discovered late, at a manual
+inventory. By observing the shelf and the door directly, the system can
+find these mismatches within seconds.</p>
+<p>The project answers three research questions:</p>
+<ul>
+<li><p><strong>RQ1:</strong> How reliably can a camera detect whether an
+item is in its slot, and with what delay?</p></li>
+<li><p><strong>RQ2:</strong> How accurately can the system detect
+mismatches between registered loans and the physical movement of
+items?</p></li>
+<li><p><strong>RQ3:</strong> How reliably can BLE presence detection at
+the exit identify items leaving without check-out?</p></li>
+</ul>
+
+<h2 id="mqtt">MQTT</h2>
+<p>As in Lab 4, all nodes talk to each other with MQTT: publishers send
+messages on a topic to a broker, and subscribers receive the messages
+of the topics they subscribed to. In Lab 4 a public broker on the
+Internet was used. In this project the broker, Mosquitto [3], runs on
+the fog node in the workshop, so the data never leaves the local
+network. Two MQTT features are important here:</p>
+<ul>
+<li><p><strong>Retained messages:</strong> the broker keeps the last
+message of a topic and sends it to every new subscriber. The shelf node
+publishes slot states as retained messages, so the inventory service
+knows the state of every slot as soon as it (re)starts.</p></li>
+<li><p><strong>Last will:</strong> a client can tell the broker what to
+publish if the client disappears. The nodes use this to publish
+<code>offline</code> on <code>workshop/status/&lt;node&gt;</code>.</p></li>
+</ul>
+
+<h2 id="fog-computing">Fog computing</h2>
+<p>A fog node is a computer close to the sensors that processes their
+data locally instead of sending everything to a cloud [4]. Here, a
+Raspberry Pi 5 in the workshop runs the broker, the inventory service,
+the database and the web server. This keeps the delay low, the system
+works without Internet, and personal data (who borrowed what) stays in
+the workshop.</p>
+
+<h2 id="aruco">ArUco markers</h2>
+<p>An ArUco marker is a black and white square pattern, similar to a
+small QR code, that encodes a number. OpenCV can find markers in a
+camera image and tell their numbers [5]. In this project a marker is
+glued to the floor of each slot. When a tool is in the slot it covers
+the marker, so:</p>
+<ul>
+<li><p>marker visible: the slot is <strong>empty</strong></p></li>
+<li><p>marker not visible: the slot is <strong>occupied</strong></p></li>
+</ul>
+<p>To avoid flickering, a slot only changes state when several frames in
+a row agree.</p>
+<figure>
+<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13" role="img" aria-label="Shelf seen by the camera">
+  <g stroke="#1a1a1a" stroke-width="1.5">
+    <rect x="290" y="12" width="60" height="34" rx="4" fill="#fff"/>
+    <circle cx="320" cy="29" r="9" fill="#1a1a1a"/>
+    <line x1="300" y1="46" x2="70" y2="120" stroke-dasharray="5 4"/>
+    <line x1="340" y1="46" x2="570" y2="120" stroke-dasharray="5 4"/>
+    <rect x="60" y="120" width="520" height="150" fill="#f4f4f4"/>
+    <rect x="80" y="140" width="150" height="110" fill="#fff"/>
+    <rect x="245" y="140" width="150" height="110" fill="#fff"/>
+    <rect x="410" y="140" width="150" height="110" fill="#fff"/>
+    <rect x="100" y="155" width="110" height="80" rx="8" fill="#c8c8c8"/>
+  </g>
+  <g fill="#1a1a1a">
+    <rect x="295" y="170" width="50" height="50"/>
+    <rect x="460" y="170" width="50" height="50"/>
+  </g>
+  <g fill="#fff">
+    <rect x="305" y="180" width="10" height="10"/><rect x="325" y="180" width="10" height="10"/>
+    <rect x="305" y="200" width="10" height="10"/><rect x="315" y="190" width="10" height="10"/>
+    <rect x="470" y="190" width="10" height="10"/><rect x="490" y="180" width="10" height="10"/>
+    <rect x="480" y="200" width="10" height="10"/><rect x="470" y="180" width="10" height="10"/>
+  </g>
+  <g fill="#1a1a1a" text-anchor="middle">
+    <text x="362" y="34" fill="#606060" text-anchor="start">camera, 40–60 cm above</text>
+    <text x="155" y="200">tool covers</text>
+    <text x="155" y="217">marker 1</text>
+    <text x="155" y="290">Slot 1: occupied</text>
+    <text x="320" y="290">Slot 2: empty (marker 2)</text>
+    <text x="485" y="290">Slot 3: empty (marker 3)</text>
+  </g>
+</svg>
+<figcaption>Figure 2: The shelf seen from the camera. A tool in a slot
+hides that slot's marker.</figcaption>
+</figure>
+
+<h2 id="ble">BLE advertising and RSSI</h2>
+<p>Bluetooth Low Energy (BLE) devices can send short <em>advertising</em>
+packets several times a second, without connecting to anything. Each
+tool carries a small board (ESP32 or Arduino Nano 33 BLE Sense) on a
+power bank that advertises a name such as <code>TOOL-01</code>. The exit
+scanner, an ESP32 by the door, listens for these names and measures the
+received signal strength (RSSI, in dBm). The RSSI is higher (closer to
+0) when the tag is near the scanner. A tool counts as leaving when its
+signal stays above a threshold for a few scans in a row. RSSI varies a
+lot with body shadowing, reflections and orientation, which is why the
+threshold has to be calibrated (RQ3).</p>
+
+<h2 id="flask-sqlite">Flask and SQLite</h2>
+<p>Flask [6] is a small Python web framework. It serves the check-out
+page that a member's phone opens after scanning a QR code, and the
+dashboard. SQLite stores items, slot states, loans, events and alerts in
+one file, <code>inventory.db</code>, on the fog node. The web server and
+the inventory service use the same database file.</p>
+
+<h2 id="tools-for-the-lab">Tools for the project</h2>
+<p>For this project, you need the following tools and items:</p>
+<ul>
+<li><p>Two Raspberry Pi 5 (one shelf node, one fog node), with Raspberry
+Pi OS, network access and SSH enabled. One Pi can play both roles while
+you develop.</p></li>
+<li><p>A Raspberry Pi camera module, with a camera cable for the Pi 5
+(22-pin on the Pi side)</p></li>
+<li><p>A small shelf or box with three slots, and three test
+tools</p></li>
+<li><p>Two ESP32 boards and one Arduino Nano 33 BLE Sense, with power
+banks, as item tags</p></li>
+<li><p>One ESP32 as the exit scanner, with a USB power supply</p></li>
+<li><p>A Wi-Fi network with WPA2-Personal (a router or a phone hotspot);
+the ESP32s cannot easily join eduroam</p></li>
+<li><p>A laptop with VS Code + PlatformIO, the Arduino IDE and
+PowerShell</p></li>
+<li><p>A phone with a QR code scanner and, for testing BLE, the nRF
+Connect app [7]</p></li>
+<li><p>The code in the folder <code>lab_manual/code</code> of the
+project repository</p></li>
+</ul>
+
+<h2 id="topics">MQTT topics</h2>
+<p>All nodes use the topics below. Payloads are JSON.</p>
+<table>
+<caption>MQTT topics used in the project.</caption>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Topic</strong></th>
+<th style="text-align: left;"><strong>Publisher</strong></th>
+<th style="text-align: left;"><strong>Example payload</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>workshop/shelf/slot/&lt;n&gt;</code></td>
+<td style="text-align: left;">Shelf node (retained)</td>
+<td style="text-align: left;"><code>{"slot": 1, "state": "empty", "ts": 1796981577.6}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>workshop/exit/tag</code></td>
+<td style="text-align: left;">Exit scanner</td>
+<td style="text-align: left;"><code>{"tag": "TOOL-01", "rssi": -55}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>workshop/alerts</code></td>
+<td style="text-align: left;">Inventory service</td>
+<td style="text-align: left;"><code>{"kind": "wrong_slot", "item_id": 2, "slot": 2, ...}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>workshop/status/&lt;node&gt;</code></td>
+<td style="text-align: left;">All nodes (retained)</td>
+<td style="text-align: left;"><code>online</code> or <code>offline</code></td>
+</tr>
+</tbody>
+</table>
+
+<h1 id="laboratory">Laboratory</h1>
+<p>Build and test each part on its own before connecting them. Start
+with the fog node, test it with fake sensor messages, then add the shelf
+node, the tags and the exit scanner one at a time. In the commands
+below, replace <code>{user}</code> with the user name on the Pi, and
+<code>{fog-ip}</code> and <code>{shelf-ip}</code> with the IP addresses
+of the fog node and the shelf node.</p>
+
+<h2 id="fog-node">Part 1: The fog node</h2>
+<h3 id="fog-access">Access and update the Raspberry Pi</h3>
+<p>Open PowerShell on your laptop and log in to the fog node, as in
+Lab 4:</p>
+<pre><code>ssh {user}@{fog-ip}</code></pre>
+<p>Update the system:</p>
+<pre><code>sudo apt update
+sudo apt upgrade -y</code></pre>
+<p>Write down the IP address of the Pi. All other nodes need it:</p>
+<pre><code>hostname -I</code></pre>
+
+<h3 id="mosquitto">Install the Mosquitto broker</h3>
+<p><strong>Step 1: Install Mosquitto</strong></p>
+<pre><code>sudo apt install -y mosquitto mosquitto-clients</code></pre>
+<p><strong>Step 2: Copy the project code to the Pi</strong></p>
+<p>In a second PowerShell window on your laptop, go to the
+<code>lab_manual</code> folder of the repository and copy the fog node
+code:</p>
+<pre><code>scp -r code/fog {user}@{fog-ip}:~/fog</code></pre>
+<p><strong>Step 3: Allow connections from the network</strong></p>
+<p>Mosquitto 2 only accepts connections from the Pi itself by default.
+The file <code>mosquitto-workshop.conf</code> opens port 1883 to the
+local network:</p>
+<!--CODE:fog/mosquitto-workshop.conf-->
+<p>Install it and restart the broker:</p>
+<pre><code>sudo cp ~/fog/mosquitto-workshop.conf /etc/mosquitto/conf.d/
+sudo systemctl restart mosquitto
+sudo systemctl enable mosquitto</code></pre>
+<p><strong>Step 4: Test the broker</strong></p>
+<p>Subscribe to all workshop topics:</p>
+<pre><code>mosquitto_sub -h localhost -t 'workshop/#' -v</code></pre>
+<p>Open another SSH session and publish a test message:</p>
+<pre><code>mosquitto_pub -h localhost -t workshop/test -m hello</code></pre>
+<p>The first window should show <code>workshop/test hello</code>. Keep
+the subscriber window open; it is the easiest way to see what the nodes
+publish during the rest of the lab.</p>
+
+<h3 id="fog-venv">Create the virtual environment</h3>
+<pre><code>cd ~/fog
+python3 -m venv --system-site-packages venv
+source venv/bin/activate
+pip3 install paho-mqtt flask "qrcode[pil]"</code></pre>
+<p>Remember to run <code>source ~/fog/venv/bin/activate</code> in every
+new SSH session before you start the Python programs.</p>
+
+<h3 id="inventory-service">The inventory service</h3>
+<p>The inventory service subscribes to the slot and exit topics, stores
+every message in the <code>events</code> table, and checks the alert
+rules:</p>
+<table>
+<caption>Alert rules.</caption>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Alert</strong></th>
+<th style="text-align: left;"><strong>Raised when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>taken_without_checkout</code></td>
+<td style="text-align: left;">A slot has been empty for
+<code>TAKEN_GRACE</code> seconds (default 120) and no loan exists, or a
+tag is seen at the exit and its item has no loan.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>return_not_happened</code></td>
+<td style="text-align: left;">A return was registered, but the item's
+slot is still empty <code>RETURN_GRACE</code> seconds (default 180)
+later.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>wrong_slot</code></td>
+<td style="text-align: left;">A slot becomes occupied while its own item
+is still on loan.</td>
+</tr>
+</tbody>
+</table>
+<p>The grace times give a member time to scan the QR code after taking
+a tool, or to put it back after registering the return.</p>
+<p>The items are listed in <code>db.py</code>. Change them to your own
+tools. The tag names must match the names you give the BLE tags in
+Part 3, and each slot number must match a marker number in Part 2:</p>
+<pre><code>ITEMS = [
+    (1, "Hammer", 1, "TOOL-01"),
+    (2, "Cordless drill", 2, "TOOL-02"),
+    (3, "Tape measure", 3, "TOOL-03"),
+]</code></pre>
+<p>Read through the code of the service and find where each rule is
+checked:</p>
+<p class="file">code/fog/inventory_service.py</p>
+<!--CODE:fog/inventory_service.py-->
+<p>Start the service from the <code>~/fog</code> folder:</p>
+<pre><code>cd ~/fog
+python inventory_service.py</code></pre>
+
+<h3 id="web-app">The web app and QR codes</h3>
+<p>Open a new SSH session and start the web server, also from
+<code>~/fog</code>, so that both programs use the same
+<code>inventory.db</code>:</p>
+<pre><code>cd ~/fog
+source venv/bin/activate
+python web_app.py</code></pre>
+<p>On your laptop or phone (on the same network), open:</p>
+<ul>
+<li><p><code>http://{fog-ip}:5000/dashboard</code>: slots, active loans
+and open alerts, refreshed every 5 seconds</p></li>
+<li><p><code>http://{fog-ip}:5000/qr</code>: one QR code per item. Print
+this page and stick each code on its slot or tool.</p></li>
+</ul>
+<p><strong>Important:</strong> open the <code>/qr</code> page with the
+Pi's IP address, not <code>localhost</code>. The QR codes contain the
+address the page was opened with.</p>
+<p>Scan a QR code with your phone. It opens the item page, where a
+member enters their member ID and borrows or returns the item. Only the
+member ID is stored, no names.</p>
+
+<h3 id="fake-data">Test with fake sensor data</h3>
+<p>Before any hardware is connected, test the rules with
+<code>sim_publish.py</code>. In a third SSH session (with the
+virtual environment active):</p>
+<pre><code>cd ~/fog
+python sim_publish.py slot 1 occupied
+python sim_publish.py slot 2 occupied
+python sim_publish.py slot 3 occupied
+python sim_publish.py slot 1 empty</code></pre>
+<p>Wait two minutes without borrowing item 1. A
+<code>taken_without_checkout</code> alert should appear in the
+dashboard and on <code>workshop/alerts</code>. Then try:</p>
+<pre><code>python sim_publish.py exit TOOL-03 -55</code></pre>
+<p>This simulates the tape measure leaving the room without a loan and
+should raise an alert at once. Resolve the alerts in the dashboard
+before you continue.</p>
+
+<h2 id="shelf-node">Part 2: The shelf edge node</h2>
+<h3 id="connect-camera">Connect the camera</h3>
+<p><strong>Important:</strong> shut down the shelf node and disconnect
+its power supply before you connect the camera.</p>
+<pre><code>sudo shutdown -h now</code></pre>
+<p>The Raspberry Pi 5 has two small 22-pin camera connectors marked
+<code>CAM/DISP 0</code> and <code>CAM/DISP 1</code>. Use connector 0.
+Gently lift the latch, push the cable in with the gold contacts facing
+the contacts in the connector, and press the latch down. Connect the
+other end to the camera in the same way. See [8] for pictures.</p>
+
+<h3 id="test-camera">Test the camera</h3>
+<p>Power the Pi on, log in with SSH, and run:</p>
+<pre><code>rpicam-hello --list-cameras
+rpicam-still -o test.jpg</code></pre>
+<p>On older system images the commands are called
+<code>libcamera-hello</code> and <code>libcamera-still</code>. Copy the
+picture to your laptop to look at it (run this on the laptop):</p>
+<pre><code>scp {user}@{shelf-ip}:~/test.jpg .</code></pre>
+
+<h3 id="shelf-venv">Install OpenCV and create the virtual
+environment</h3>
+<p>Install OpenCV and the camera library from the Raspberry Pi OS
+packages, then create a virtual environment that can see them:</p>
+<pre><code>sudo apt install -y python3-opencv python3-picamera2
+mkdir ~/shelf
+cd ~/shelf
+python3 -m venv --system-site-packages venv
+source venv/bin/activate
+pip3 install paho-mqtt</code></pre>
+<p>Do <strong>not</strong> install OpenCV or NumPy with pip in this
+environment. A pip version of NumPy can break the
+<code>picamera2</code> package from apt. The script supports both the
+older OpenCV API (4.6, Bookworm) and the newer one (4.7 and later).</p>
+<p>Copy the shelf code from your laptop:</p>
+<pre><code>scp code/shelf/*.py {user}@{shelf-ip}:~/shelf/</code></pre>
+
+<h3 id="markers">Print the markers and build the shelf</h3>
+<p><strong>Step 1: Make the markers</strong></p>
+<pre><code>python make_markers.py</code></pre>
+<p>This saves <code>marker_1.png</code>, <code>marker_2.png</code> and
+<code>marker_3.png</code>. You can also run it on your laptop after
+<code>pip install opencv-python</code>.</p>
+<p><strong>Step 2: Place the markers</strong></p>
+<ul>
+<li><p>Print the markers about 5 cm wide, including the white border.
+The white border is needed for detection.</p></li>
+<li><p>Glue marker 1 to the floor of slot 1, and so on. Each tool must
+cover its whole marker when it is in the slot.</p></li>
+<li><p>Mount the camera 40–60 cm above the shelf so that all three
+markers are in the picture (Figure 2).</p></li>
+<li><p>Avoid strong reflections and shadows on the markers.</p></li>
+</ul>
+
+<h3 id="shelf-script">Configure and run the shelf script</h3>
+<p class="file">code/shelf/shelf_node.py</p>
+<!--CODE:shelf/shelf_node.py-->
+<p><strong>Step 1: Configure the script</strong></p>
+<p>Open the script in nano and set <code>BROKER</code> to the IP address
+of the fog node. If your marker numbers differ from the slot numbers,
+change <code>SLOT_MARKERS</code>.</p>
+<pre><code>nano shelf_node.py</code></pre>
+<p><strong>Step 2: Check the camera position</strong></p>
+<p>Take all tools out of the shelf and run:</p>
+<pre><code>python shelf_node.py --snapshot</code></pre>
+<p>The output should be <code>Markers found: [1, 2, 3]</code>. Copy
+<code>snapshot.jpg</code> to your laptop to see the detected markers
+outlined. If a marker is missing, move the camera, improve the light or
+print the markers larger.</p>
+<p><strong>Step 3: Run the shelf node</strong></p>
+<pre><code>python shelf_node.py</code></pre>
+<p>Put a tool in a slot and take it out again. Within about a second the
+script prints the new state, and the <code>mosquitto_sub</code> window on
+the fog node shows a message on
+<code>workshop/shelf/slot/&lt;n&gt;</code>. If a slot flickers between
+states, increase <code>STABLE_FRAMES</code>. This makes detection more
+stable but slower, which you will measure for RQ1.</p>
+
+<h2 id="tags">Part 3: The BLE item tags</h2>
+<p><strong>ESP32 tags (TOOL-01, TOOL-02)</strong></p>
+<ol>
+<li><p>In VS Code, open the folder <code>code/esp32_tag</code> with
+PlatformIO.</p></li>
+<li><p>In <code>src/main.cpp</code>, set <code>TAG_NAME</code> to
+<code>TOOL-01</code>.</p></li>
+<li><p>Connect the first ESP32 with USB and click
+<strong>Upload</strong>.</p></li>
+<li><p>Change <code>TAG_NAME</code> to <code>TOOL-02</code> and upload
+to the second ESP32.</p></li>
+</ol>
+<p class="file">code/esp32_tag/src/main.cpp</p>
+<!--CODE:esp32_tag/src/main.cpp-->
+<p><strong>Nano 33 BLE Sense tag (TOOL-03)</strong></p>
+<ol>
+<li><p>In the Arduino IDE, install the board package <em>Arduino Mbed OS
+Nano Boards</em> and the library <em>ArduinoBLE</em>.</p></li>
+<li><p>Open <code>code/nano33_tag/nano33_tag.ino</code>, select the
+board <em>Arduino Nano 33 BLE</em> and upload.</p></li>
+</ol>
+<p class="file">code/nano33_tag/nano33_tag.ino</p>
+<!--CODE:nano33_tag/nano33_tag.ino-->
+<p><strong>Test the tags</strong></p>
+<p>Connect each tag to its power bank and attach it to its tool. Open
+nRF Connect on your phone and scan: <code>TOOL-01</code>,
+<code>TOOL-02</code> and <code>TOOL-03</code> should appear. Some power
+banks turn themselves off when the current is very low. Check that each
+tag is still visible after 30 minutes.</p>
+
+<h2 id="exit-scanner">Part 4: The exit scanner</h2>
+<p class="file">code/exit_scanner/src/main.cpp</p>
+<!--CODE:exit_scanner/src/main.cpp-->
+<p><strong>Step 1: Configure and upload</strong></p>
+<ol>
+<li><p>Open the folder <code>code/exit_scanner</code> with
+PlatformIO. The file <code>platformio.ini</code> adds the PubSubClient
+MQTT library and a larger app partition, since Wi-Fi, BLE and MQTT do
+not fit in the default one.</p></li>
+<li><p>Set <code>WIFI_SSID</code>, <code>WIFI_PASS</code> and
+<code>BROKER</code>. The fog node must be on the same network.</p></li>
+<li><p>Upload, then open the serial monitor (PlatformIO:
+<strong>Monitor</strong>, 115200 baud).</p></li>
+</ol>
+<p><strong>Step 2: Calibrate the RSSI threshold</strong></p>
+<p>Place the scanner by the door. The serial monitor prints the
+strongest RSSI of each tag every second. Note the values when a person
+holds a tagged tool:</p>
+<ul>
+<li><p>in the doorway, walking out</p></li>
+<li><p>inside the room, 1 m and 2 m from the door</p></li>
+<li><p>on the shelf</p></li>
+</ul>
+<p>Set <code>RSSI_THRESHOLD</code> between the doorway values and the
+inside values, and upload again. A tag must be above the threshold for
+<code>NEEDED_SCANS</code> scans in a row (default 2) before the scanner
+publishes it. After that, the same tag is ignored for 30 seconds.</p>
+<p><strong>Step 3: Test</strong></p>
+<p>Carry a tool without a loan out through the door. The
+<code>mosquitto_sub</code> window should show a message on
+<code>workshop/exit/tag</code>, and the dashboard a
+<code>taken_without_checkout</code> alert.</p>
+
+<h2 id="end-to-end">Part 5: Test the whole system</h2>
+<p>With all parts running, go through these scenarios and check that
+the dashboard shows the expected result:</p>
+<table>
+<caption>End-to-end test scenarios.</caption>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Scenario</strong></th>
+<th style="text-align: left;"><strong>Expected result</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Scan QR, borrow, take tool, walk out;
+come back, put tool back, scan QR, return</td>
+<td style="text-align: left;">Loan appears and disappears; no
+alerts</td>
+</tr>
+<tr>
+<td style="text-align: left;">Take a tool without scanning</td>
+<td style="text-align: left;"><code>taken_without_checkout</code> after
+2 minutes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Carry a tool out without scanning</td>
+<td style="text-align: left;"><code>taken_without_checkout</code> within
+a few seconds</td>
+</tr>
+<tr>
+<td style="text-align: left;">Borrow a tool, register the return but
+keep the tool</td>
+<td style="text-align: left;"><code>return_not_happened</code> after 3
+minutes</td>
+</tr>
+<tr>
+<td style="text-align: left;">Borrow tool 1, put another tool in slot
+1</td>
+<td style="text-align: left;"><code>wrong_slot</code> at once</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="completing-the-lab">Completing the lab</h2>
+<p>You have completed the build when all five scenarios give the
+expected result. Then run the experiments below. When done, shut down
+both Raspberry Pis:</p>
+<pre><code>sudo shutdown now</code></pre>
+
+<h1 id="experiments">Experiments and report</h1>
+<p>Use <code>experiment_logger.py</code> to record the experiments. Run
+it on the fog node or your laptop. Press <code>Enter</code> at the
+moment you do something (you can type a short note first, such as
+<code>remove 1</code>). The script also logs every MQTT message on
+<code>workshop/#</code>, on the same clock, so the delay is the time of
+the message minus the time of the action.</p>
+<pre><code>python experiment_logger.py --broker {fog-ip} --out rq1_slot1.csv</code></pre>
+<p class="file">code/fog/experiment_logger.py</p>
+<!--CODE:fog/experiment_logger.py-->
+
+<h2 id="rq1">RQ1: Camera slot detection</h2>
+<ul>
+<li><p>For each slot, place and remove items of different shape, colour
+and material 30 times. Log each action.</p></li>
+<li><p>Measure the share of changes detected correctly, and the delay
+from action to MQTT message.</p></li>
+<li><p>Leave the shelf untouched for one hour and count false state
+changes.</p></li>
+<li><p>Repeat with two values of <code>STABLE_FRAMES</code> (e.g. 3 and
+10) and in two light conditions.</p></li>
+</ul>
+
+<h2 id="rq2">RQ2: Mismatch detection</h2>
+<ul>
+<li><p>Run four scripted scenarios 20 times each: normal loan and
+return, taken without check-out, return registered but not put back,
+wrong slot.</p></li>
+<li><p>Measure the share of mismatches detected, the number of false
+alarms, and the time from the action to the alert on
+<code>workshop/alerts</code>. Remember that the grace times are part of
+this delay.</p></li>
+</ul>
+
+<h2 id="rq3">RQ3: BLE exit detection</h2>
+<ul>
+<li><p>Carry tagged items out 20 times with a loan and 20 times without
+a loan.</p></li>
+<li><p>Move tagged items near the door without leaving, 20
+times.</p></li>
+<li><p>Measure the detection rate, false alerts and delay for at least
+three values of <code>RSSI_THRESHOLD</code>.</p></li>
+</ul>
+
+<h2 id="report-questions">Questions for the report</h2>
+<ol>
+<li><p>Describe the architecture of the system. Why is the processing
+done on a fog node instead of in the cloud?</p></li>
+<li><p>How are retained messages and last wills used in the system, and
+what would go wrong without them?</p></li>
+<li><p>Present the results for RQ1–RQ3 in tables or plots. Which
+settings worked best, and where does the system fall short?</p></li>
+<li><p>Which mismatches can the system not detect? (For example, two
+tools swapped between their slots.)</p></li>
+<li><p>Discuss privacy: what personal data is stored, where, and how
+could it be reduced further?</p></li>
+</ol>
+
+<h1 id="references">References</h1>
+<ol>
+<li><p>A. Banks, E. Briggs, K. Borgendale, R. Gupta (eds.), MQTT Version
+5.0, OASIS Standard, 2019,
+https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html</p></li>
+<li><p>PyPI: paho-mqtt, https://pypi.org/project/paho-mqtt/</p></li>
+<li><p>Mosquitto: mosquitto.conf man page,
+https://mosquitto.org/man/mosquitto-conf-5.html</p></li>
+<li><p>F. Bonomi, R. Milito, J. Zhu, S. Addepalli, "Fog computing and
+its role in the Internet of Things," Proc. 1st MCC Workshop on Mobile
+Cloud Computing, 2012, pp. 13–16.</p></li>
+<li><p>OpenCV: Detection of ArUco markers,
+https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html</p></li>
+<li><p>Flask documentation,
+https://flask.palletsprojects.com/</p></li>
+<li><p>Nordic Semiconductor: nRF Connect for Mobile,
+https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile</p></li>
+<li><p>Raspberry Pi: Camera documentation,
+https://www.raspberrypi.com/documentation/accessories/camera.html</p></li>
+<li><p>Raspberry Pi: The Picamera2 library,
+https://datasheets.raspberrypi.com/camera/picamera2-manual.pdf</p></li>
+<li><p>Arduino: ArduinoBLE library,
+https://docs.arduino.cc/libraries/arduinoble/</p></li>
+<li><p>Espressif: Arduino core for the ESP32,
+https://github.com/espressif/arduino-esp32</p></li>
+<li><p>PubSubClient, https://pubsubclient.knolleary.net/</p></li>
+<li><p>PlatformIO, https://platformio.org/</p></li>
+<li><p>SQLite: Write-ahead logging,
+https://www.sqlite.org/wal.html</p></li>
+<li><p>C. Perera, A. Zaslavsky, P. Christen, D. Georgakopoulos, "Context
+aware computing for the Internet of Things: A survey," IEEE Comm.
+Surveys &amp; Tutorials, 16(1), 414–454, 2014.</p></li>
+</ol>
+
+<h1 id="extended-instructions">Extended instructions</h1>
+<h2 id="systemd">Start the programs automatically</h2>
+<p>To start the inventory service when the fog node boots, create a
+systemd service:</p>
+<pre><code>sudo nano /etc/systemd/system/inventory.service</code></pre>
+<pre><code>[Unit]
+Description=Workshop inventory service
+After=network-online.target mosquitto.service
+
+[Service]
+User={user}
+WorkingDirectory=/home/{user}/fog
+ExecStart=/home/{user}/fog/venv/bin/python inventory_service.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+<pre><code>sudo systemctl daemon-reload
+sudo systemctl enable --now inventory.service
+journalctl -u inventory.service -f</code></pre>
+<p>Make similar services for <code>web_app.py</code> on the fog node and
+<code>shelf_node.py</code> on the shelf node.</p>
+
+<h2 id="passwords">Protect the broker with passwords</h2>
+<p>Anyone on the network can publish fake slot states to the broker as
+it is set up above. To require a user name and password, create a
+password file on the fog node:</p>
+<pre><code>sudo mosquitto_passwd -c /etc/mosquitto/passwd workshop
+sudo chown mosquitto: /etc/mosquitto/passwd</code></pre>
+<p>Change <code>/etc/mosquitto/conf.d/workshop.conf</code> to:</p>
+<pre><code>listener 1883
+allow_anonymous false
+password_file /etc/mosquitto/passwd</code></pre>
+<p>Restart Mosquitto. In the Python programs, call
+<code>client.username_pw_set("workshop", "&lt;password&gt;")</code>
+before <code>client.connect(...)</code>. On the exit scanner, use
+<code>mqtt.connect("exit-scanner", "workshop", "&lt;password&gt;",
+"workshop/status/exit-scanner", 1, true, "offline")</code>.</p>
+
+<h2 id="overdue">Overdue reminders</h2>
+<p>Loans have a due date (<code>LOAN_DAYS</code> in
+<code>web_app.py</code>). The dashboard marks overdue loans in red. Add
+a rule to <code>check_timers()</code> in the inventory service that
+raises an <code>overdue</code> alert when <code>due_at</code> has passed
+for an active loan, and send it to the member by e-mail or a push
+service.</p>
+
+<h2 id="door-sensor">Door sensor</h2>
+<p>To reduce false exit alerts from tags near the door, add a door
+sensor (e.g. a reed switch on the ESP32) and only publish exit events
+when the door has been opened in the last few seconds.</p>
+</body>
+</html>
