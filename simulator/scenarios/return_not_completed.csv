@@ -1,0 +1,6 @@
+# Return registered but T03 never put back. Expected: return_not_completed (T03)
+# once the configured time limit has passed. Keep the service running after the replay ends.
+offset_s,event,arg1,arg2
+0,checkout,U01,T03
+3,slot,S3,empty
+20,return,U01,T03

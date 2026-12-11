@@ -1,0 +1,3 @@
+# T03 taken without a loan. Expected: taken_without_checkout (S3, T03) after the grace period.
+offset_s,event,arg1,arg2
+0,slot,S3,empty

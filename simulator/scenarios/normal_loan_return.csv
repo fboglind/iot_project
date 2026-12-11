@@ -1,0 +1,6 @@
+# Normal loan and return. Expected alerts: none.
+offset_s,event,arg1,arg2
+0,checkout,U01,T03
+3,slot,S3,empty
+20,return,U01,T03
+23,slot,S3,occupied
