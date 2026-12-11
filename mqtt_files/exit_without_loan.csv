@@ -1,5 +1,0 @@
-# Tagged item T01 (tag B01) leaves without a loan.
-# Expected: taken_without_checkout (T01), raised by the slot event and/or the exit event.
-offset_s,event,arg1,arg2
-0,slot,S1,empty
-6,exit,B01,-48

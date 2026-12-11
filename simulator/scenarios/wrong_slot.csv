@@ -1,9 +1,0 @@
-# T03 returned into S4 while T04 is on loan.
-# Expected: wrong_slot (S4), and later return_not_completed (T03) since S3 stays empty.
-offset_s,event,arg1,arg2
-0,checkout,U01,T03
-3,slot,S3,empty
-5,checkout,U02,T04
-8,slot,S4,empty
-30,return,U01,T03
-33,slot,S4,occupied
