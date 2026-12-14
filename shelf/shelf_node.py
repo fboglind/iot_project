@@ -3,8 +3,13 @@
 A marker is glued to the floor of each slot. An item in the slot covers its
 marker, so: marker visible = slot empty, marker hidden = slot occupied.
 
-    python shelf_node.py              # run
-    python shelf_node.py --snapshot   # save snapshot.jpg with the found markers, then exit
+    python shelf_node.py                 # run
+    python shelf_node.py --check         # print which markers the camera sees, then exit
+    python shelf_node.py --save-image    # setup only: also save check.jpg (see the manual)
+
+Camera images are processed here and never stored or sent. The only
+exception is --save-image, for aiming the camera during setup with nobody
+in view. Delete check.jpg right after.
 """
 import argparse
 import json
@@ -16,6 +21,8 @@ from picamera2 import Picamera2
 
 BROKER = "192.168.0.10"        # TODO: IP address of the fog node
 PORT = 1883
+MQTT_USER = None               # set both after you add passwords to Mosquitto (Part 6)
+MQTT_PASS = None
 NODE_ID = "shelf-node-1"
 TOPIC = "workshop/shelf/slot/{}"
 SLOT_MARKERS = {1: 1, 2: 2, 3: 3}  # slot number -> ArUco marker id in that slot
@@ -34,7 +41,8 @@ def make_detector():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--snapshot", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--save-image", action="store_true")
     args = parser.parse_args()
 
     cam = Picamera2()
@@ -43,15 +51,25 @@ def main():
     time.sleep(1)  # let exposure settle
     detect = make_detector()
 
-    if args.snapshot:
+    if args.check or args.save_image:
         frame = cam.capture_array()
         corners, ids = detect(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY))
-        cv2.aruco.drawDetectedMarkers(frame, corners, ids)
-        cv2.imwrite("snapshot.jpg", frame)
+        height, width = frame.shape[:2]
         print("Markers found:", [] if ids is None else sorted(int(i) for i in ids.flatten()))
+        for marker_corners, marker_id in zip(corners, [] if ids is None else ids.flatten()):
+            x, y = marker_corners[0].mean(axis=0)
+            size = marker_corners[0][:, 0].max() - marker_corners[0][:, 0].min()
+            print(f"  marker {int(marker_id)}: centre at {100 * x / width:.0f}% across, "
+                  f"{100 * y / height:.0f}% down, {size:.0f} px wide")
+        if args.save_image:
+            cv2.aruco.drawDetectedMarkers(frame, corners, ids)
+            cv2.imwrite("check.jpg", frame)
+            print("Saved check.jpg. Delete it when the camera is in place.")
         return
 
     client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=NODE_ID)
+    if MQTT_USER:
+        client.username_pw_set(MQTT_USER, MQTT_PASS)
     client.will_set(f"workshop/status/{NODE_ID}", "offline", qos=1, retain=True)
     client.connect(BROKER, PORT)
     client.loop_start()
