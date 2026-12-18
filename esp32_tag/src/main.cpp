@@ -3,6 +3,9 @@
 #include <BLEDevice.h>
 
 const char* TAG_NAME = "TOOL-01";  // TODO: unique per tag, same as in the items table
+// const char* TAG_NAME = "TOOL-02";  // TODO: unique per tag, same as in the items table
+//const char* TAG_NAME = "TOOL-03";  // TODO: unique per tag, same as in the items table
+// const char* TAG_NAME = "TOOL-01";  // TODO: unique per tag, same as in the items table
 
 void setup() {
   Serial.begin(115200);
